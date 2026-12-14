@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:padding="24dp" android:background="@drawable/ls_card_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/title" android:textColor="@color/ls_text" android:textSize="18sp" android:textStyle="bold"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <ImageButton android:id="@+id/closeBtn" android:src="@drawable/ls_ic_close" app:tint="@color/ls_text"
+            android:background="@drawable/ls_close_bg" android:contentDescription="Close" android:padding="10dp"
+            android:scaleType="fitCenter" android:layout_width="40dp" android:layout_height="40dp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:padding="16dp" android:layout_marginTop="16dp" android:background="@drawable/ls_box_bg">
+        <TextView android:id="@+id/lblSupport" android:textColor="@color/ls_text_muted" android:textSize="12sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/shopName" android:textColor="@color/ls_text" android:textSize="18sp" android:textStyle="bold"
+            android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/phone" android:textColor="@color/ls_primary" android:textSize="15sp"
+            android:fontFamily="monospace" android:textDirection="ltr" android:layout_marginTop="4dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <!-- Shop wallet numbers; tapping one copies it. Hidden when the shop has none. -->
+    <LinearLayout android:id="@+id/walletBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp" android:layout_marginTop="8dp" android:background="@drawable/ls_box_bg">
+        <TextView android:id="@+id/lblWallet" android:textColor="@color/ls_text_muted" android:textSize="12sp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <LinearLayout android:id="@+id/walletList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+        <TextView android:id="@+id/lblAfterPay" android:textColor="@color/ls_text_muted" android:textSize="12sp"
+            android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/callBtn" style="@style/Widget.Material3.Button"
+        android:textColor="@color/ls_on_primary" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="16dp"
+        app:backgroundTint="@color/ls_primary" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        app:icon="@drawable/ls_ic_call" app:iconGravity="textStart" app:iconPadding="8dp" app:iconSize="20dp" app:iconTint="@color/ls_on_primary"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/whatsappBtn" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:textColor="@color/ls_primary" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="8dp"
+        app:backgroundTint="@color/ls_card" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        app:strokeColor="@color/ls_outline" app:strokeWidth="1dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
+</ScrollView>

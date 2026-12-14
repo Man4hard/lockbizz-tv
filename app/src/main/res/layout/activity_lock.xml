@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light single-card lock screen (shop owner's Stitch design). Card is centred; ScrollView is only a fallback for small phones. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/ls_surface" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:gravity="center_vertical" android:clipToPadding="false"
+    android:paddingHorizontal="20dp" android:paddingVertical="16dp">
+
+    <androidx.appcompat.widget.AppCompatButton android:id="@+id/langBtn" android:textColor="@color/ls_primary"
+        android:textSize="12sp" android:background="@drawable/ls_chip_bg" android:paddingHorizontal="14dp"
+        android:minHeight="32dp" android:minWidth="0dp" android:layout_gravity="end" android:layout_marginBottom="12dp"
+        android:layout_width="wrap_content" android:layout_height="32dp"/>
+
+    <LinearLayout android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal" android:padding="24dp"
+        android:background="@drawable/ls_card_bg" android:elevation="4dp">
+
+        <!-- Shop name stays centred at the top of the card. -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center">
+            <ImageView android:src="@drawable/ls_ic_store" app:tint="@color/ls_primary" android:importantForAccessibility="no"
+                android:layout_width="22dp" android:layout_height="22dp"/>
+            <TextView android:id="@+id/shopName" android:textColor="@color/ls_text" android:textSize="18sp" android:textStyle="bold"
+                android:gravity="center" android:layout_marginStart="8dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <View android:background="@color/ls_outline" android:layout_marginTop="16dp"
+            android:layout_width="match_parent" android:layout_height="1dp"/>
+
+        <FrameLayout android:background="@drawable/ls_lock_circle" android:layout_marginTop="24dp"
+            android:layout_width="64dp" android:layout_height="64dp">
+            <ImageView android:src="@drawable/ls_ic_lock" app:tint="@color/ls_on_error_container" android:importantForAccessibility="no"
+                android:layout_gravity="center" android:layout_width="36dp" android:layout_height="36dp"/>
+        </FrameLayout>
+        <TextView android:id="@+id/lblTitle" android:textColor="@color/ls_text" android:textSize="24sp" android:textStyle="bold"
+            android:gravity="center" android:layout_marginTop="16dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/lblMessage" android:textColor="@color/ls_text_muted" android:textSize="14sp"
+            android:gravity="center" android:layout_marginTop="4dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Amount due stays large and prominent. -->
+        <LinearLayout android:id="@+id/amountCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal" android:padding="12dp"
+            android:layout_marginTop="16dp" android:background="@drawable/ls_box_bg">
+            <TextView android:id="@+id/lblDue" android:textColor="@color/ls_text_muted" android:textSize="12sp" android:textStyle="bold"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/dueAmount" android:textColor="@color/ls_primary" android:textSize="36sp" android:textStyle="bold"
+                android:includeFontPadding="false" android:layout_marginTop="2dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/dueDate" android:textColor="@color/ls_error" android:textSize="13sp" android:gravity="center"
+                android:layout_marginTop="2dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/paidOf" android:textColor="@color/ls_text_muted" android:textSize="13sp" android:gravity="center"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- Shop's Easypaisa account, straight on the lock screen; tapping copies the number. Hidden when the shop has none. -->
+        <LinearLayout android:id="@+id/easypaisaBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal" android:padding="12dp"
+            android:layout_marginTop="8dp" android:background="@drawable/ls_box_bg" android:visibility="gone">
+            <TextView android:id="@+id/lblEasypaisa" android:textColor="@color/ls_text_muted" android:textSize="12sp" android:textStyle="bold"
+                android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/easypaisaNumber" android:textColor="@color/ls_primary" android:textSize="22sp" android:textStyle="bold"
+                android:fontFamily="monospace" android:textDirection="ltr" android:includeFontPadding="false" android:layout_marginTop="2dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/easypaisaTitle" android:textColor="@color/ls_text" android:textSize="13sp" android:gravity="center"
+                android:textDirection="ltr" android:layout_marginTop="2dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- Controls are full-width, one below another. -->
+    <com.google.android.material.button.MaterialButton android:id="@+id/contactBtn" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:textColor="@color/ls_primary" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="16dp"
+        app:backgroundTint="@color/ls_card" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        app:strokeColor="@color/ls_outline" app:strokeWidth="1dp"
+        app:icon="@drawable/ls_ic_call" app:iconGravity="textStart" app:iconPadding="8dp" app:iconSize="20dp" app:iconTint="@color/ls_primary"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/codeBtn" style="@style/Widget.Material3.Button"
+        android:textColor="@color/ls_on_primary" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="8dp"
+        app:backgroundTint="@color/ls_primary" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        app:icon="@drawable/ls_ic_dialpad" app:iconGravity="textStart" app:iconPadding="8dp" app:iconSize="20dp" app:iconTint="@color/ls_on_primary"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <!-- Emergency calls are always reachable from the lock screen. -->
+    <TextView android:id="@+id/lblEmergency" android:textColor="@color/ls_text_muted"
+        android:textSize="12sp" android:gravity="center" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/emergencyBtn" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:textColor="@color/ls_error" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="4dp"
+        app:backgroundTint="@color/ls_card" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        app:strokeColor="@color/ls_error" app:strokeWidth="1dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
+</ScrollView>

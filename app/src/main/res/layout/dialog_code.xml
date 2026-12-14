@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:padding="24dp" android:background="@drawable/ls_card_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/title" android:textColor="@color/ls_text" android:textSize="18sp" android:textStyle="bold"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+        <ImageButton android:id="@+id/closeBtn" android:src="@drawable/ls_ic_close" app:tint="@color/ls_text"
+            android:background="@drawable/ls_close_bg" android:contentDescription="Close" android:padding="10dp"
+            android:scaleType="fitCenter" android:layout_width="40dp" android:layout_height="40dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/hint" android:textColor="@color/ls_text_muted" android:textSize="14sp"
+        android:layout_marginTop="16dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <EditText android:id="@+id/codeInput" android:textColor="@color/ls_text" android:textColorHint="@color/ls_outline"
+        android:inputType="number" android:maxLength="8" android:gravity="center" android:textSize="20sp"
+        android:fontFamily="monospace" android:letterSpacing="0.3" android:importantForAutofill="no"
+        android:background="@drawable/ls_input_bg" android:layout_marginTop="16dp"
+        android:layout_width="match_parent" android:layout_height="52dp"/>
+    <TextView android:id="@+id/feedback" android:textColor="@color/ls_error" android:textSize="14sp" android:visibility="gone"
+        android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/verifyBtn" style="@style/Widget.Material3.Button"
+        android:textColor="@color/ls_on_primary" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"
+        android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="48dp" android:layout_marginTop="16dp"
+        app:backgroundTint="@color/ls_primary" app:cornerRadius="12dp" app:rippleColor="@color/ls_outline"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

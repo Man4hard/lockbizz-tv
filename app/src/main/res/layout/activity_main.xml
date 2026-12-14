@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/lb_bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:id="@+id/brand" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="LOCKBIZZ" android:textColor="@color/lb_gold" android:textSize="12sp"
+            android:letterSpacing="0.2" android:textStyle="bold" android:layout_marginTop="16dp"/>
+        <TextView android:id="@+id/shopName" android:gravity="center" android:textAlignment="center" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/lb_text" android:textSize="26sp" android:textStyle="bold" android:layout_marginTop="4dp"/>
+        <TextView android:id="@+id/statusChip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/lb_chip_bg" android:paddingStart="12dp" android:paddingEnd="12dp"
+            android:paddingTop="5dp" android:paddingBottom="5dp" android:textSize="13sp" android:textStyle="bold"
+            android:layout_marginTop="10dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/lb_card_bg" android:padding="18dp"
+            android:layout_marginTop="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="NEXT INSTALLMENT" android:textColor="@color/lb_muted" android:textSize="12sp"
+                android:letterSpacing="0.15" android:textStyle="bold"/>
+            <TextView android:id="@+id/dueAmount" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/lb_amount_bg" android:gravity="center" android:padding="14dp"
+                android:textColor="@color/lb_gold" android:textSize="30sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+            <TextView android:id="@+id/installmentMonth" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/lb_teal" android:textSize="16sp" android:textStyle="bold"
+                android:layout_marginTop="10dp" android:visibility="gone"/>
+            <TextView android:id="@+id/dueDate" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/lb_text" android:textSize="14sp" android:layout_marginTop="10dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/progressCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/lb_card_bg" android:padding="18dp"
+            android:layout_marginTop="14dp">
+            <TextView android:id="@+id/paidOf" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/lb_text" android:textSize="15sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/bars" android:layout_width="match_parent" android:layout_height="10dp"
+                android:orientation="horizontal" android:layout_marginTop="12dp"/>
+            <TextView android:id="@+id/remaining" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/lb_muted" android:textSize="13sp" android:layout_marginTop="10dp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/contactLine" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/lb_muted" android:textSize="14sp" android:layout_marginTop="20dp"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/callBtn" android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@drawable/lb_call_bg" android:text="CALL SHOP" android:textColor="@color/lb_text"
+            android:textStyle="bold" android:layout_marginTop="10dp"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/whatsappBtn" android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@drawable/lb_whatsapp_bg" android:text="WHATSAPP SHOP" android:textColor="#FFFFFF"
+            android:textStyle="bold" android:layout_marginTop="10dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:text="Pay your installment on time to keep using your phone without interruption."
+            android:textColor="@color/lb_muted" android:textSize="12sp" android:layout_marginTop="20dp"/>
+    </LinearLayout>
+</ScrollView>

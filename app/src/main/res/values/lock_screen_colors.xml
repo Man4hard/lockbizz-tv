@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light lock-screen palette from the shop owner's Stitch design. -->
+<resources>
+    <color name="ls_surface">#F9F9FA</color>
+    <color name="ls_card">#FFFFFF</color>
+    <color name="ls_container_low">#F3F4F5</color>
+    <color name="ls_outline">#C0C8CB</color>
+    <color name="ls_primary">#003441</color>
+    <color name="ls_on_primary">#FFFFFF</color>
+    <color name="ls_text">#191C1D</color>
+    <color name="ls_text_muted">#40484B</color>
+    <color name="ls_error">#BA1A1A</color>
+    <color name="ls_error_container">#FFDAD6</color>
+    <color name="ls_on_error_container">#93000A</color>
+    <color name="ls_scrim">#66191C1D</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lb_bg">#0B1530</color>
+    <color name="lb_card">#111E40</color>
+    <color name="lb_card2">#18264D</color>
+    <color name="lb_border">#24335E</color>
+    <color name="lb_gold">#F2C14E</color>
+    <color name="lb_gold_btn">#E8B95A</color>
+    <color name="lb_teal">#38C6D9</color>
+    <color name="lb_text">#E9EEF8</color>
+    <color name="lb_muted">#8C9AB8</color>
+    <color name="lb_red">#F06A6A</color>
+    <color name="lb_green">#2FCB7A</color>
+    <color name="lb_bar_empty">#2B3A63</color>
+    <color name="lb_unlock">#1F3A7A</color>
+    <color name="lb_input">#081127</color>
+    <color name="lb_emergency">#C62828</color>
+</resources>
