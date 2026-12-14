@@ -6,3 +6,6 @@
 - Only declare protection for real models that pass the README checklist; linking alone is not Device Owner proof. Why: consumer TV firmware varies.
 - Timing uses ReminderPlan and LockManager.lockAt with Pakistan dates and the server's zero grace. Why: match the owner's existing installment rules.
 - Release is confirmed locally only after Device Owner and restrictions are removed. Why: failed policy calls must not create a false release.
+- TV screens follow the owner's light card design (white card, dark teal, shop name centred on top, stacked controls), never a dark theme. Why: the owner rejected the navy and gold screen.
+- TvUi controls are focusable but not focusable in touch mode, and pop-ups are TvUi sheets, not system dialogs. Why: OK must click on the first press and night mode must not darken them.
+- LockManager.lock skips the launch while LockActivity is visible, LockActivity pins only when not already pinned and keeps the screen on, and MainActivity asks for notifications once. Why: repeated launches made the lock screen flash and the screensaver hid it.

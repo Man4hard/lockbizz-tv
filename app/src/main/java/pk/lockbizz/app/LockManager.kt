@@ -64,7 +64,10 @@ object LockManager {
         if (s.released) return
         if (!s.locked) EventQueue.add(ctx, "lock", mapOf("reason" to reason))
         s.locked = true
-        ctx.startActivity(Intent(ctx, LockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        // Re-launching a lock screen that is already showing makes the TV picture flash on every check-in.
+        if (LockActivity.visible) return
+        ctx.startActivity(Intent(ctx, LockActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION))
     }
 
     fun unlock(ctx: Context, reason: String) {
