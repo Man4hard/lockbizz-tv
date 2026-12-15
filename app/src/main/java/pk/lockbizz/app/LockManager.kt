@@ -62,6 +62,7 @@ object LockManager {
     fun lock(ctx: Context, reason: String) {
         val s = SecureStore(ctx)
         if (s.released) return
+        if (reason == "remote" || reason == "clock_tamper") s.offlineUnlockUntil = 0L
         if (!s.locked) EventQueue.add(ctx, "lock", mapOf("reason" to reason))
         s.locked = true
         // Re-launching a lock screen that is already showing makes the TV picture flash on every check-in.
@@ -98,12 +99,15 @@ object LockManager {
 
     /** Decide lock state from local data only (offline-safe). */
     /** No grace period: the server sends 0 days, so the phone locks at 12:00 am Pakistan time when the due date starts. */
-    fun lockAt(s: SecureStore): Long = s.dueDateMillis + s.graceDays * ReminderPlan.DAY
+    fun lockAt(s: SecureStore): Long = OfflineUnlock.lockAt(
+        s.dueDateMillis + s.graceDays * ReminderPlan.DAY, s.offlineUnlockUntil
+    )
 
     fun evaluate(ctx: Context) {
         val s = SecureStore(ctx)
         if (s.released || s.dueDateMillis == 0L) return
         if (ClockGuard.check(ctx)) { lock(ctx, "clock_tamper"); return }
+        if (OfflineUnlock.isActive(ClockGuard.trustedNow(ctx), s.offlineUnlockUntil)) return
         if (ClockGuard.trustedNow(ctx) >= lockAt(s)) lock(ctx, "overdue")
         else if (s.locked) lock(ctx, "still_locked") // keep showing lock screen until unlocked
     }

@@ -228,10 +228,6 @@ object TvUi {
         } else {
             if (!linked) buttons += button(a, text(a, "Link this TV", "ٹی وی لنک کریں"), Kind.PRIMARY, onLink)
             buttons += button(a, text(a, "Contact Shop", "دکان سے رابطہ"), Kind.OUTLINE) { contact(a) }
-            if (linked) buttons += button(a, text(a, "Check in now", "ابھی رابطہ کریں"), Kind.PRIMARY) {
-                Scheduler.checkInNow(a)
-                Toast.makeText(a, text(a, "Check-in queued", "رابطے کی درخواست بھیج دی"), Toast.LENGTH_SHORT).show()
-            }
         }
         // The other language's name is shown in its own script, so it is readable before switching.
         buttons += button(a, if (english(a)) "اردو" else "English", Kind.QUIET, onLanguage).apply {
@@ -400,8 +396,15 @@ object TvUi {
             })
         }
         side.addView(button(a, text(a, "Submit", "درج کریں"), Kind.PRIMARY) {
-            if (onSubmit(value.toString())) dialog.dismiss()
-            else feedback.text = text(a, "Check the code and try again.", "کوڈ چیک کر کے دوبارہ کوشش کریں۔")
+            if (value.length != max) {
+                feedback.text = text(a, "Enter all $max characters.", "تمام $max حروف درج کریں۔")
+            } else {
+                val accepted = runCatching { onSubmit(value.toString()) }
+                if (accepted.getOrDefault(false)) dialog.dismiss()
+                else feedback.text = if (accepted.isFailure)
+                    text(a, "Could not complete this action. Try again or contact your shop.", "یہ عمل مکمل نہیں ہوا۔ دوبارہ کوشش کریں یا دکان سے رابطہ کریں۔")
+                else text(a, "Code not accepted. Check it or ask your shop for a new code.", "کوڈ قبول نہیں ہوا۔ کوڈ چیک کریں یا دکان سے نیا کوڈ لیں۔")
+            }
         }, params(top = dp(a, 8)))
         side.addView(button(a, text(a, "Delete", "حذف کریں"), Kind.OUTLINE) { erase() }, params(top = dp(a, 10)))
         side.addView(button(a, text(a, "Cancel", "واپس"), Kind.QUIET) { dialog.dismiss() }, params(top = dp(a, 10)))

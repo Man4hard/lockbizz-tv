@@ -80,17 +80,19 @@ class LockActivity : AppCompatActivity() {
 
     private fun tryCode(code: String): Boolean {
         val s = SecureStore(this)
-        val nowHour = ClockGuard.trustedNow(this) / 3_600_000L
-        val r = OfflineCode.verify(OfflineCode.hex(s.deviceSecretHex), s.deviceId, code, s.lastUsedCounter, nowHour)
-        if (r == null) return false
-        s.lastUsedCounter = r.counter
-        EventQueue.add(this, "unlock", mapOf("method" to "offline_code", "counter" to r.counter, "action" to r.action))
-        when (r.action) {
-            "release" -> LockManager.release(this)
-            "extend" -> { s.dueDateMillis = ClockGuard.trustedNow(this) + 3 * 86_400_000L; LockManager.unlock(this, "extend_code") }
-            else -> LockManager.unlock(this, "offline_code")
+        val r = OfflineUnlock.verify(s.deviceSecretHex, s.deviceId, code, s.lastUsedCounter, ClockGuard.trustedNow(this))
+            ?: return false
+        if (r.action == "release") {
+            // A failed release must leave the code usable for retry.
+            LockManager.release(this)
+            check(s.saveNow(mapOf("last_counter" to r.counter)))
+        } else {
+            // Commit the counter and permission together before dismissing the lock screen.
+            check(s.saveNow(mapOf("last_counter" to r.counter, "offline_unlock_until" to r.until, "locked" to false)))
+            LockManager.unlock(this, if (r.action == "extend") "extend_code" else "offline_code")
         }
-        Scheduler.scheduleAll(this)
+        EventQueue.add(this, "unlock", mapOf("method" to "offline_code", "counter" to r.counter, "action" to r.action))
+        if (r.action != "release") Scheduler.scheduleAll(this)
         return true
     }
 

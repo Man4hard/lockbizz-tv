@@ -9,3 +9,6 @@
 - TV screens follow the owner's light card design (white card, dark teal, shop name centred on top, stacked controls), never a dark theme. Why: the owner rejected the navy and gold screen.
 - TvUi controls are focusable but not focusable in touch mode, and pop-ups are TvUi sheets, not system dialogs. Why: OK must click on the first press and night mode must not darken them.
 - LockManager.lock skips the launch while LockActivity is visible, LockActivity pins only when not already pinned and keeps the screen on, and MainActivity asks for notifications once. Why: repeated launches made the lock screen flash and the screensaver hid it.
+- OfflineUnlock applies signed temporary permissions separately from dueDateMillis and leaves OfflineCode.kt byte-identical to mobile. Why: overdue rechecks and heartbeat dates must not undo a valid code or change financial dates.
+- Offline permissions persist with the consumed counter; explicit remote locks and clock tampering override them. Why: prevent replay and retain shop control.
+- No customer-facing check-in control is added. Why: the owner wants customers to enter only the shop's offline code.

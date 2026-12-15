@@ -24,6 +24,7 @@ class SecureStore(ctx: Context) {
     var reminderShown by str("reminder_shown")        // "<due millis>:<days before>" of the last reminder shown
     var locked by bool("locked")
     var released by bool("released")
+    var offlineUnlockUntil by long("offline_unlock_until") // signed temporary permission, independent of contract dates
     var lastUsedCounter by long("last_counter", -1)   // replay protection for offline codes
     var trustedServerTime by long("trusted_time")     // last server epoch millis
     var trustedElapsed by long("trusted_elapsed")     // SystemClock.elapsedRealtime at that moment
